@@ -4,11 +4,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { appendFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createView, workFor } from '../src/public-view.js';
+import { apagar } from './apagar.js';
 
 const cli = fileURLToPath(new URL('../bin/cli.js', import.meta.url));
 const pages = fileURLToPath(new URL('../public', import.meta.url));
@@ -34,7 +35,7 @@ const NEVER = ['prompt', 'resposta', 'raciocinio', 'argumento', 'resultado']; //
 
 async function home(t) {
   const root = mkdtempSync(join(tmpdir(), 'veu-privado-'));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => apagar(root));
   const cwd = `C:\\Users\\${SECRETS.usuario}\\${SECRETS.pasta}`;
   const at = () => new Date().toISOString();
   const user = (content) => ({ type: 'user', timestamp: at(), cwd, sessionId: ID, message: { role: 'user', content } });
@@ -106,6 +107,9 @@ async function capture(t, place, flags) {
     const response = await fetch(url + path);
     files += JSON.stringify([...response.headers]) + (await response.text());
   }
+  const closed = new Promise((done) => child.once('close', done));
+  child.kill();
+  await closed; // a pasta temporária só pode ser apagada depois disto
   return { stream, all: stream + files + output };
 }
 const found = (text) => Object.keys(SECRETS).filter((key) => text.toLowerCase().includes(SECRETS[key].toLowerCase()));

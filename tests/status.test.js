@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { appendFileSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +12,7 @@ import { MINUTE, STATUSES, resolveStatus } from '../src/status.js';
 import { antigravitySources } from '../src/watchers/antigravity.js';
 import { claudeSource } from '../src/watchers/claude-code.js';
 import { Watcher } from '../src/watchers/index.js';
+import { apagar } from './apagar.js';
 
 const NOW = Date.parse('2026-01-01T10:05:00Z');
 const ID = '00000000-0000-4000-8000-000000000001';
@@ -25,7 +26,7 @@ const antigravity = (name) => parseAntigravity(rows('antigravity', name), NOW);
 
 function sandbox(t) {
   const dir = mkdtempSync(join(tmpdir(), 'veu-'));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  t.after(() => apagar(dir));
   return dir;
 }
 

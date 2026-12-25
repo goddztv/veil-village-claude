@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Chat, runClaude } from '../src/chat.js';
 import { DemoSquad, runDemoChat } from '../src/demo.js';
 import { startServer } from '../src/server.js';
+import { apagar } from './apagar.js';
 
 const ID = '00000000-0000-4000-8000-0000000000aa';
 const COPY = '00000000-0000-4000-8000-00000000c0b1';
@@ -15,7 +16,7 @@ const cli = fileURLToPath(new URL('../bin/cli.js', import.meta.url));
 
 function setup(t) {
   const folder = mkdtempSync(join(tmpdir(), 'veu-conversa-'));
-  t.after(() => rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
+  t.after(() => apagar(folder));
   const log = join(folder, 'registro.jsonl');
   Object.assign(process.env, { VEU_CLAUDE: fileURLToPath(new URL('./fixtures/claude-simulado/cli.js', import.meta.url)), VEU_REGISTRO: log, CLAUDECODE: '1' });
   t.after(() => ['VEU_CLAUDE', 'VEU_REGISTRO', 'CLAUDECODE'].forEach((name) => delete process.env[name]));
@@ -46,7 +47,7 @@ test('conversa: fala com uma cópia, só com leitura, e o texto não vai na linh
   assert.ok(call.args.includes('--restricted') && call.args.includes('--strict-mcp-config'));
   assert.equal(call.text, words);
   assert.ok(!call.args.some((arg) => arg.includes('rm -rf')));
-  assert.equal(realpathSync(call.cwd), realpathSync(folder));
+  assert.equal(realpathSync.native(call.cwd), realpathSync.native(folder));
   assert.equal(call.nested, null);
 
   await talk(chat, session, 'de novo');
