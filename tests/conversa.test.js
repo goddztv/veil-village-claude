@@ -98,7 +98,7 @@ test('rota da conversa: fechada sem --chat e no privado, e recusa outro site', a
 });
 
 test('--chat e --private juntos são recusados', () => {
-  const { status, stderr } = spawnSync(process.execPath, [cli, '--chat', '--private'], { encoding: 'utf8' });
+  const { status, stderr } = spawnSync(process.execPath, [cli, '--chat', '--private'], { encoding: 'utf8', env: { ...process.env, VEU_LANG: 'pt' } });
   assert.equal(status, 1);
   assert.match(stderr, /não funcionam juntos/);
 });

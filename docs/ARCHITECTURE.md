@@ -93,6 +93,16 @@ A estação sai só do nome da ferramenta (`workFor` em `src/public-view.js`); o
 
 Começa quando há pelo menos um agente em `error` e termina quando não há mais nenhum (o erro foi superado, a sessão saiu ou virou `idle` após 30 min). Só agentes livres (`error`, `done`, `idle`) vão lutar; quem trabalha ou espera você fica no posto, para a cena não mentir sobre o status. Três guardas, que não são agentes, garantem a defesa. A posição da fenda e da batalha vem de `battle` no manifesto; sem esse campo, a cena não tem invasão.
 
+## Som e idioma
+
+`public/sound.js` sintetiza cada som na hora, sem arquivo de áudio. Fica desligado até a pessoa ligar, e a escolha é lembrada só neste navegador (`localStorage`).
+
+`public/i18n.js` usa o texto em português como chave. A ordem de escolha é `?lang=pt|en`, preferência salva, idioma do navegador e, por fim, inglês. Os avisos do servidor também são traduzidos na página. Título, projeto e respostas reais nunca passam por tradução. No terminal vale o idioma do sistema, ou `VEU_LANG=pt|en`.
+
+## Personagens
+
+O modelo `shinobi` traz todas as cabeças e acessórios; `public/actor.js` deixa só um conjunto por pessoa, escolhido pela ordem de chegada. A aparência não indica nada sobre o agente. Chapéu de palha é exclusivo dos guardas da vila.
+
 ## Conversa (`--chat`)
 
 Desligada por padrão e impossível junto com `--private`. Cada mensagem roda `claude -p` na pasta do projeto:

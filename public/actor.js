@@ -6,7 +6,14 @@ const SPEED = 2.6;
 const PUFFS = 22;
 const SASHES = ['#a62f30', '#cfb27c', '#4a63a0'];
 const SKINS = ['#d9a273', '#8a5638', '#f0c79c', '#6b4029', '#c48a5c'];
-const HAIRS = ['#38241a', '#1b161c', '#7c5334', '#2a2230'];
+const HAIRS = ['#38241a', '#1b161c', '#cdbb9c', '#5b2a22', '#a34a2c'];
+const SUITS = ['#1c2438', '#4a1a20', '#3d3a45', '#5a3f28', '#26324f'];
+const SIZES = [1, 0.92, 1.05, 0.97, 1.02];
+const HEADS = [['capuz', 'veu'], ['coque', 'sorriso'], ['rabo', 'veu'], ['franja', 'sorriso']];
+const LOADS = ['rolo', 'cachecol', 'bolsa', 'lampiao'];
+const PIECES = [...new Set([...HEADS.flat(), ...LOADS, 'chapeu'])];
+/** A aparência só depende da ordem de chegada; guardas da vila são iguais entre si, de chapéu de palha. */
+const lookOf = (index, guard) => (guard ? ['chapeu', 'veu', 'rolo'] : [...HEADS[index % 4], LOADS[(index + Math.floor(index / 4)) % 4]]);
 const JOINTS = ['tronco', 'cabeca', 'bracoE', 'bracoD', 'pernaE', 'pernaD'];
 const PROPS = ['pergaminho', 'chamado', 'exclamacao', 'selo', 'sino', 'xicara'];
 
@@ -53,7 +60,7 @@ function outlineOf(object) {
 
 /** Um shinobi: caminha pelas pedras até a estação e encena o status. */
 export class Actor {
-  constructor({ model, props, index, scene, ring }) {
+  constructor({ model, props, index, scene, ring, guard = false }) {
     this.index = index;
     this.scene = scene;
     this.ring = ring;
@@ -66,10 +73,13 @@ export class Actor {
 
     this.group = new THREE.Group();
     this.body = model.clone(true);
-    this.body.scale.setScalar(SCALE);
+    this.body.scale.setScalar(SCALE * (guard ? 1 : SIZES[index % 5]));
+    const look = lookOf(index, guard);
+    const lap = Math.floor(index / 5); // a cada volta as cores se combinam de outro jeito
+    for (const name of PIECES) if (!look.includes(name)) this.body.getObjectByName(name)?.removeFromParent();
     this.owned = [];
     this.body.traverse((part) => {
-      const paint = { faixa: SASHES[index % 3], pele: SKINS[index % 5], cabelo: HAIRS[index % 4] }[part.material?.name];
+      const paint = { faixa: SASHES[index % 3], pele: SKINS[index % 5], cabelo: HAIRS[(index * 2 + lap) % 5], traje: SUITS[guard ? 0 : (index * 3 + lap * 2) % 5] }[part.material?.name];
       if (!paint) return;
       part.material = part.material.clone();
       part.material.vertexColors = false;

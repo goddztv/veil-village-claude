@@ -60,7 +60,7 @@ function cleanEnv(env) {
 function explain(text) {
   if (/not logged in|\/login|authenticat/i.test(text)) return 'O Claude Code deste computador ainda não está conectado à sua conta. Abra um terminal, rode o Claude Code, digite /login e tente de novo.';
   if (/unknown option/i.test(text)) return 'Esta versão do Claude Code é antiga para a conversa. Atualize e tente de novo.';
-  if (/no conversation found/i.test(text)) return 'O Claude Code não achou esta conversa. Escolha "conversa nova neste projeto".';
+  if (/no conversation found/i.test(text)) return 'O Claude Code não achou esta conversa. Limpe e escolha a conversa nova neste projeto.';
   return text.trim().slice(0, 300) || 'O Claude Code encerrou sem responder.';
 }
 
@@ -136,7 +136,7 @@ export class Chat {
   }
 
   /** Devolve null se enviou, ou o motivo da recusa. */
-  send(session, text, fresh = false) {
+  send(session, text, fresh = false, lang = 'pt') {
     const words = typeof text === 'string' ? text.trim() : '';
     if (!words) return 'Escreva uma mensagem.';
     if (words.length > MAX_TEXT) return `Mensagem longa demais: o limite é ${MAX_TEXT} caracteres.`;
@@ -163,7 +163,7 @@ export class Chat {
     const sid = thread.copy?.slice(thread.copy.indexOf(':') + 1);
     const resume = sid ?? (thread.fresh ? null : original);
     let last = 0;
-    const stop = this.run({ session, cwd, resume, fork: !sid, text: words }, (event) => {
+    const stop = this.run({ session, cwd, resume, fork: !sid, text: words, lang }, (event) => {
       if (event.sid && !thread.copy) thread.copy = `claude-code:${event.sid}`;
       if (event.tool) {
         thread.tool = event.tool;

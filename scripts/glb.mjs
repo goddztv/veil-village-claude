@@ -6,6 +6,7 @@ export const MATERIALS = {
   luz: { roughness: 1, emissive: true }, // lanternas: acendem à noite
   fenda: { roughness: 1, emissive: true }, // brilho dos invasores
   runa: { roughness: 1, emissive: true }, // marcas do Véu
+  traje: { roughness: 0.92 },
   pele: { roughness: 0.8 },
   faixa: { roughness: 0.85 },
   cabelo: { roughness: 0.9 },

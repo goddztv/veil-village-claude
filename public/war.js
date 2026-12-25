@@ -5,6 +5,10 @@ const CLAN = 7;
 const SPARKS = 160;
 const SPEED = 2.7;
 const VIOLET = new THREE.Color('#a24dff');
+const PATTERN = ['drum', null, 'rim', 'drum', null, 'drum', 'rim', 'rim']; // tambor da batalha
+const BEAT = 0.26;
+// como em teatro: quem luta de lado abre o corpo para a plateia, e o rosto aparece
+const openUp = (angle) => Math.atan2(Math.sin(angle), Math.cos(angle)) * 0.68;
 const turnTo = (from, to, k) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from)) * k;
 
 const riftShader = {
@@ -25,7 +29,7 @@ const riftShader = {
     }`,
 };
 
-export function createWar({ scene, model, battle }) {
+export function createWar({ scene, model, battle, sound }) {
   const [rx, rz] = battle.rift;
   const rift = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 5.8), new THREE.ShaderMaterial({ ...riftShader, transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { time: { value: 0 }, open: { value: 0 } } }));
   rift.position.set(rx, 2.8, rz);
@@ -90,7 +94,9 @@ export function createWar({ scene, model, battle }) {
   let on = false;
   let open = 0;
   let kills = 0;
+  let beat = 0;
   const fall = (foe) => {
+    sound('fall');
     burst(foe.group.position, 16, '#a24dff', 4);
     foe.state = 'away';
     foe.wait = 1.5 + Math.random() * 2.5;
@@ -105,17 +111,21 @@ export function createWar({ scene, model, battle }) {
     foes: clan,
     start() {
       on = true;
+      beat = -7; // o tambor entra depois que a fenda abre
+      sound('rift');
       kills = 0;
       clan.forEach((foe, i) => (foe.wait = 0.9 + i * 0.7));
     },
     end() {
       on = false;
       const total = kills;
+      sound('victory');
       for (const foe of clan) if (foe.group.visible) fall(foe);
       kills = total;
     },
     /** Golpe de quem está assistindo: um raio derruba o invasor na hora. */
     smite(foe) {
+      sound('bolt');
       bolt.position.copy(foe.group.position);
       bolt.material.opacity = 1;
       burst(foe.group.position, 14, '#ffd76a', 5);
@@ -133,6 +143,12 @@ export function createWar({ scene, model, battle }) {
         arc.material.opacity = Math.max(0, arc.material.opacity - dt * 4.5);
         arc.visible = arc.material.opacity > 0;
         arc.scale.setScalar(1.6 - arc.material.opacity * 0.6);
+      }
+
+      if (on) {
+        const step = Math.floor(beat);
+        beat += dt / BEAT;
+        if (Math.floor(beat) !== step && beat >= 0 && PATTERN[Math.floor(beat) % 8]) sound(PATTERN[Math.floor(beat) % 8]);
       }
 
       const ready = fighters.filter((f) => !f.path.length);
@@ -153,7 +169,7 @@ export function createWar({ scene, model, battle }) {
         const goal = target ? target.group.position : { x: battle.front[0], z: battle.front[1] + (foe.i - 3) * 0.8 };
         const side = foe.i >= ready.length && target ? 0.95 : 0;
         const gx = goal.x - (target ? 1.55 : 0);
-        const gz = goal.z + side * (foe.i % 2 ? 1 : -1);
+        const gz = goal.z + (target ? 0.35 : 0) + side * (foe.i % 2 ? 1 : -1);
         const dx = gx - group.position.x;
         const dz = gz - group.position.z;
         const far = Math.hypot(dx, dz);
@@ -167,7 +183,7 @@ export function createWar({ scene, model, battle }) {
           if (foe.push > 0 && far <= 0.05) group.position.x -= foe.push * 2.4 * dt;
         }
         const look = Math.atan2(goal.x - group.position.x, goal.z - group.position.z);
-        group.rotation.y = turnTo(group.rotation.y, look, Math.min(1, dt * 8));
+        group.rotation.y = turnTo(group.rotation.y, target ? openUp(look) : look, Math.min(1, dt * 8));
         foe.near = Boolean(target) && far < 0.7;
         foe.cool -= dt;
         if (foe.near && foe.cool < 0 && !calm) {
@@ -175,6 +191,7 @@ export function createWar({ scene, model, battle }) {
           foe.swing = 1;
           target.flinch = 1;
           slash(target.group.position, look, '#b56bff');
+          sound('slash');
         }
         foe.swing = Math.max(0, foe.swing - dt * 3);
         const t = calm ? foe.i : time * 3 + foe.i * 1.7;
@@ -197,16 +214,18 @@ export function createWar({ scene, model, battle }) {
           if (d < near) [foe, near] = [other, d];
         }
         if (!foe) {
-          fighter.turn = -Math.PI / 2;
+          fighter.turn = openUp(-Math.PI / 2);
           continue;
         }
-        fighter.turn = Math.atan2(foe.group.position.x - fighter.group.position.x, foe.group.position.z - fighter.group.position.z);
+        const aim = Math.atan2(foe.group.position.x - fighter.group.position.x, foe.group.position.z - fighter.group.position.z);
+        fighter.turn = openUp(aim);
         if (fighter.guard > 0 || near > 2.2 || calm) continue;
         fighter.guard = 0.7 + Math.random() * 0.6;
         fighter.strike = 1;
         foe.push = 1;
         foe.hp--;
-        slash(foe.group.position, fighter.turn, '#ffe9b8');
+        slash(foe.group.position, aim, '#ffe9b8');
+        sound('hit');
         burst(foe.group.position, 4, '#ffcf7a', 2.5);
         if (foe.hp <= 0) fall(foe);
       }

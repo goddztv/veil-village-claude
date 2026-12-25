@@ -66,18 +66,24 @@ body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; background: v
 .chat button.quiet { color: var(--wood); background: rgb(56 36 26 / .14); }
 .chat button:disabled { opacity: .5; cursor: default; }
 
-#sky { position: absolute; left: 1rem; bottom: 1rem; display: flex; background: rgb(27 22 28 / .8); border-radius: 4px; padding: 3px; }
-#sky button { font: inherit; font-size: .85rem; color: var(--paper); background: none; border: 0; border-radius: 3px; padding: .4rem .85rem; cursor: pointer; }
+#controls { position: absolute; left: 1rem; bottom: 1rem; display: flex; gap: .5rem; z-index: 1; }
+#sky, #sound { display: flex; background: rgb(27 22 28 / .8); border-radius: 4px; padding: 3px; }
+#sky button, #sound { font: inherit; font-size: .85rem; color: var(--paper); border: 0; padding: .4rem .85rem; cursor: pointer; }
+#sky button { background: none; border-radius: 3px; }
+#sound { align-items: center; padding: 3px 1rem; }
+#sound:hover { background: #4a3f45; }
 #sky button:hover { background: rgb(239 224 185 / .14); }
-#sky button[aria-pressed="true"] { background: var(--red-hot); }
+#sky button[aria-pressed="true"], #sound[aria-pressed="true"] { background: var(--red-hot); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 #panel { overflow-y: auto; background: var(--paper); border-left: 10px solid var(--wood); padding: 1.4rem 1.2rem 1.6rem; }
-#panel header { display: grid; grid-template-columns: auto 1fr; column-gap: .8rem; align-items: center; margin-bottom: 1.5rem; }
+#panel header { display: grid; grid-template-columns: auto 1fr auto; column-gap: .8rem; align-items: center; margin-bottom: 1.5rem; }
 #panel header img { grid-row: span 2; }
 h1, h2 { font-family: "Palatino Linotype", Palatino, Georgia, serif; }
 h1 { font-size: 1.55rem; line-height: 1.1; color: var(--red); }
-#mode { font-size: .82rem; color: var(--muted); }
+#mode { grid-row: 2; grid-column: 2 / -1; font-size: .82rem; color: var(--muted); }
+#language { grid-row: 1; grid-column: 3; font: inherit; font-size: .8rem; color: var(--red); background: none; border: 1px solid currentcolor; border-radius: 3px; padding: .15rem .5rem; cursor: pointer; }
+#language:hover { color: var(--paper); background: var(--red); }
 #panel section { margin-bottom: 1.5rem; }
 h2 { display: flex; justify-content: space-between; font-size: 1.08rem; padding-bottom: .35rem; border-bottom: 2px solid var(--wood); }
 [data-group="needs"] h2 { color: var(--red-hot); border-color: var(--red-hot); }
@@ -108,7 +114,8 @@ li .now { color: var(--muted); }
   #radio { width: 15rem; padding-bottom: .45rem; }
   #radio h2 { display: none; }
   #radio ol { height: 2.6rem; }
-  #war { flex-wrap: wrap; gap: .3rem .6rem; }
+  #controls { inset: .6rem auto auto .6rem; } /* a batalha acontece embaixo: os botões sobem */
+  #war { top: 3.6rem; flex-wrap: wrap; gap: .3rem .6rem; }
 }
 
 [hidden] { display: none !important; }

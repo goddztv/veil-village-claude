@@ -1,3 +1,5 @@
+import { t } from './i18n.js';
+
 // Falas prontas, montadas só com nome e status. Nada daqui vem de prompt ou resposta.
 const LINES = {
   thinking: ['Deixa eu meditar sobre isso…', 'Juntando energia azul.', 'Tive uma ideia. Quase.'],
@@ -26,8 +28,10 @@ const STATION = {
 };
 const BATTLE = ['Segura a linha!', 'Esse é meu!', 'Pela vila!', 'Voltem para a fenda!', 'Clica neles, ajuda aqui!'];
 
-const pick = (list) => list[Math.floor(Math.random() * list.length)];
+export const ALL_LINES = [LINES, GREET, STATION, BATTLE].flatMap((group) => Object.values(group).flat());
+
+const pick = (list) => t(list[Math.floor(Math.random() * list.length)]);
 export const speak = (status) => pick(LINES[status] ?? LINES.idle);
 export const greet = (status) => pick(GREET[status] ?? GREET.idle);
 export const battleCry = () => pick(BATTLE);
-export const emptyStation = (key) => STATION[key];
+export const emptyStation = (key) => STATION[key] && t(STATION[key]);

@@ -315,23 +315,55 @@ models.shinobi = (() => {
   for (const [name, s] of [['pernaE', -1], ['pernaD', 1]]) m.node(name, [s * 0.12, 0.02, 0], 'tronco');
 
   const lathe = (points, n = 12) => new LatheGeometry(points.map(([x, y]) => new Vector2(x, y)), n);
-  m.add(lathe([[0.001, -0.14], [0.27, -0.14], [0.24, 0.12], [0.22, 0.3], [0.24, 0.48], [0.13, 0.58], [0.001, 0.6]]), C.night, { node: 'tronco' });
+  m.add(lathe([[0.001, -0.14], [0.27, -0.14], [0.24, 0.12], [0.22, 0.3], [0.24, 0.48], [0.13, 0.58], [0.001, 0.6]]), C.night, { node: 'tronco', mat: 'traje' });
   m.add(lathe([[0.245, 0.1], [0.262, 0.14], [0.255, 0.23], [0.235, 0.25]]), C.redHot, { node: 'tronco', mat: 'faixa' });
   m.add(box(0.1, 0.3, 0.03), C.redHot, { at: [0.14, 0, 0.24], turn: [-0.08, 0, 0.12], node: 'tronco', mat: 'faixa' });
+  // o que cada um carrega; a página escolhe um só (public/actor.js)
+  for (const name of ['rolo', 'cachecol', 'bolsa', 'lampiao']) m.node(name, [0, 0, 0], 'tronco');
+  m.add(new SphereGeometry(0.17, 12, 6), C.redHot, { at: [0, 0.53, 0], scale: [1.25, 0.5, 1.2], node: 'cachecol', mat: 'faixa' });
+  for (const [x, r, l] of [[-0.12, 0.3, 0.62], [0.1, -0.22, 0.5]]) m.add(box(0.13, l, 0.03), C.redHot, { at: [x * 1.7, 0.5 - l / 2, -0.3], turn: [0.35, 0, -r], node: 'cachecol', mat: 'faixa' });
+  m.add(box(0.05, 0.74, 0.03), C.wood, { at: [0, 0.24, 0.255], turn: [-0.05, 0, 0.62], node: 'bolsa' });
+  m.add(box(0.05, 0.74, 0.03), C.wood, { at: [0, 0.24, -0.25], turn: [0.05, 0, 0.62], node: 'bolsa' });
+  m.add(new SphereGeometry(0.15, 10, 8), C.sand, { at: [0.3, 0.0, 0.03], scale: [0.62, 1, 1.05], node: 'bolsa' });
+  m.add(box(0.05, 0.12, 0.22), C.wood, { at: [0.37, 0.07, 0.03], node: 'bolsa' });
+  m.add(tube(0.02, 0.025, 1.15, 6), C.wood, { at: [-0.2, 0.55, -0.28], turn: [0, 0, 0.16], node: 'lampiao' });
+  m.add(tube(0.016, 0.016, 0.3, 5), C.wood, { at: [-0.41, 1.1, -0.28], turn: [0, 0, PI / 2], node: 'lampiao' });
+  m.add(new SphereGeometry(0.12, 10, 8), C.paper, { at: [-0.53, 0.94, -0.28], scale: [1, 1.2, 1], node: 'lampiao', mat: 'luz' });
+  for (const y of [0.8, 1.08]) m.add(tube(0.06, 0.06, 0.035, 8), C.wood, { at: [-0.53, y, -0.28], node: 'lampiao' });
   // capa curta só de um lado, presa pelo símbolo
-  m.add(new SphereGeometry(0.33, 10, 6, PI * 0.95, PI * 1.25, 0.2, 1.25), C.black, { at: [0, 0.3, -0.02], scale: [1, 1.12, 0.95], node: 'tronco' });
+  m.add(new SphereGeometry(0.33, 10, 6, PI * 0.95, PI * 1.25, 0.2, 1.25), C.black, { at: [0, 0.3, -0.02], scale: [1, 1.12, 0.95], node: 'rolo' });
   emblem(m, 0.05, C.sandLight, { at: [-0.13, 0.46, 0.2], node: 'tronco' });
-  m.add(tube(0.075, 0.075, 0.5, 8), C.paper, { at: [0, 0.22, -0.32], turn: [0, 0, PI / 2 + 0.35], node: 'tronco' });
-  m.add(tube(0.082, 0.082, 0.1, 8), C.red, { at: [0, 0.22, -0.32], turn: [0, 0, PI / 2 + 0.35], node: 'tronco' });
+  m.add(tube(0.075, 0.075, 0.5, 8), C.paper, { at: [0, 0.22, -0.32], turn: [0, 0, PI / 2 + 0.35], node: 'rolo' });
+  m.add(tube(0.082, 0.082, 0.1, 8), C.red, { at: [0, 0.22, -0.32], turn: [0, 0, PI / 2 + 0.35], node: 'rolo' });
 
   const on = { node: 'cabeca' };
   m.add(new SphereGeometry(0.33, 16, 12), '#d9a273', { at: [0, 0.26, 0], scale: [1, 0.95, 0.95], ...on, mat: 'pele' });
-  // capuz aberto na frente, com ponta caída, e véu cobrindo boca e nariz
+  // uma cabeça por pessoa: capuz, coque, rabo de cavalo ou franja; o chapéu de palha é dos guardas
+  for (const name of ['capuz', 'coque', 'rabo', 'franja', 'chapeu', 'veu', 'sorriso']) m.node(name, [0, 0, 0], 'cabeca');
   const open = 0.98;
-  m.add(new SphereGeometry(0.385, 18, 10, PI / 2 + open, PI * 2 - open * 2, 0.55, 1.75), C.black, { at: [0, 0.27, -0.02], ...on });
-  m.add(new SphereGeometry(0.387, 18, 4, 0, PI * 2, 0, 0.72), C.black, { at: [0, 0.27, -0.02], ...on });
-  m.add(new ConeGeometry(0.16, 0.42, 8), C.black, { at: [0, 0.5, -0.36], turn: [-1.95, 0, 0], ...on });
-  m.add(new SphereGeometry(0.35, 14, 6, PI / 2 - 1.15, 2.3, 1.72, 0.85), C.redHot, { at: [0, 0.26, 0.01], scale: [1, 0.97, 0.98], ...on, mat: 'faixa' });
+  const hair = (node, length = 1.5) => {
+    m.add(new SphereGeometry(0.372, 16, 8, PI / 2 + open, PI * 2 - open * 2, 0.55, length), C.wood, { at: [0, 0.27, -0.02], node, mat: 'cabelo' });
+    m.add(new SphereGeometry(0.374, 16, 4, 0, PI * 2, 0, 0.74), C.wood, { at: [0, 0.27, -0.02], node, mat: 'cabelo' });
+  };
+  hair('coque', 1.25);
+  m.add(new SphereGeometry(0.165, 10, 8), C.wood, { at: [0, 0.73, -0.1], scale: [1, 0.85, 1], node: 'coque', mat: 'cabelo' });
+  m.add(tube(0.017, 0.017, 0.56, 6), C.sand, { at: [0, 0.72, -0.1], turn: [0, 0, PI / 2 - 0.3], node: 'coque' });
+  m.add(new SphereGeometry(0.045, 7, 6), C.redHot, { at: [0.27, 0.8, -0.1], node: 'coque' });
+  hair('rabo', 1.3);
+  m.add(tube(0.075, 0.09, 0.09, 9), C.redHot, { at: [0, 0.62, -0.2], turn: [-0.6, 0, 0], node: 'rabo', mat: 'faixa' });
+  for (const [y, z, r, x] of [[0.74, -0.33, 0.12, 0.04], [0.7, -0.47, 0.13, 0.09], [0.54, -0.56, 0.115, 0.13], [0.36, -0.58, 0.08, 0.15]]) m.add(new SphereGeometry(r, 9, 7), C.wood, { at: [x, y, z], node: 'rabo', mat: 'cabelo' });
+  hair('franja', 1.75);
+  for (const s of [-1, 1]) m.add(new CapsuleGeometry(0.075, 0.26, 3, 8), C.wood, { at: [s * 0.31, 0.12, 0.13], turn: [0, 0, s * 0.08], node: 'franja', mat: 'cabelo' });
+  m.add(box(0.11, 0.05, 0.05), C.redHot, { at: [0.24, 0.47, 0.22], turn: [0, 0.6, -0.5], node: 'franja', mat: 'faixa' });
+  hair('chapeu', 1.3);
+  m.add(new ConeGeometry(0.55, 0.3, 18), C.sand, { at: [0, 0.67, -0.12], turn: [-0.3, 0, 0], node: 'chapeu' });
+  m.add(tube(0.28, 0.38, 0.06, 18), C.redHot, { at: [0, 0.665, -0.12], turn: [-0.3, 0, 0], node: 'chapeu' });
+  m.add(new SphereGeometry(0.02, 7, 5), '#5a2320', { at: [0, 0.165, 0.302], scale: [2.1, 0.7, 0.6], node: 'sorriso' });
+  // capuz aberto na frente, com ponta caída, e véu cobrindo boca e nariz
+  m.add(new SphereGeometry(0.385, 18, 10, PI / 2 + open, PI * 2 - open * 2, 0.55, 1.75), C.black, { at: [0, 0.27, -0.02], node: 'capuz' });
+  m.add(new SphereGeometry(0.387, 18, 4, 0, PI * 2, 0, 0.72), C.black, { at: [0, 0.27, -0.02], node: 'capuz' });
+  m.add(new ConeGeometry(0.16, 0.42, 8), C.black, { at: [0, 0.5, -0.36], turn: [-1.95, 0, 0], node: 'capuz' });
+  m.add(new SphereGeometry(0.35, 14, 6, PI / 2 - 1.15, 2.3, 1.72, 0.85), C.redHot, { at: [0, 0.26, 0.01], scale: [1, 0.97, 0.98], node: 'veu', mat: 'faixa' });
   for (const s of [-1, 1]) {
     m.add(new SphereGeometry(0.052, 9, 8), '#120d12', { at: [s * 0.125, 0.285, 0.29], scale: [0.85, 1.35, 0.5], ...on });
     m.add(new SphereGeometry(0.017, 6, 5), '#ffffff', { at: [s * 0.125 + 0.014, 0.315, 0.318], ...on });
@@ -339,7 +371,7 @@ models.shinobi = (() => {
   for (const [x, r] of [[-0.17, 0.5], [-0.06, 0.15], [0.07, -0.2], [0.18, -0.5]]) m.add(new ConeGeometry(0.075, 0.22, 5), C.wood, { at: [x, 0.455, 0.262 - Math.abs(x) * 0.25], turn: [PI - 0.35, 0, r], ...on, mat: 'cabelo' });
 
   for (const [node, s] of [['bracoE', -1], ['bracoD', 1]]) {
-    m.add(tube(0.075, 0.125, 0.36, 9), C.night, { at: [s * 0.03, -0.17, 0], turn: [0, 0, s * 0.12], node });
+    m.add(tube(0.075, 0.125, 0.36, 9), C.night, { at: [s * 0.03, -0.17, 0], turn: [0, 0, s * 0.12], node, mat: 'traje' });
     m.add(tube(0.126, 0.126, 0.05, 9), C.redHot, { at: [s * 0.05, -0.34, 0], turn: [0, 0, s * 0.12], node, mat: 'faixa' });
     m.add(new SphereGeometry(0.075, 8, 7), '#d9a273', { at: [s * 0.055, -0.41, 0], node, mat: 'pele' });
   }

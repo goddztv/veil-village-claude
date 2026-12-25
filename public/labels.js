@@ -1,11 +1,13 @@
+import { t } from './i18n.js';
+
 export const STATUS_LABEL = {
-  thinking: 'Pensando',
-  tool: 'Executando',
-  typing: 'Escrevendo resposta',
-  waiting: 'Esperando você',
-  done: 'Terminou',
-  error: 'Erro',
-  idle: 'Ocioso',
+  thinking: t('Pensando'),
+  tool: t('Executando'),
+  typing: t('Escrevendo resposta'),
+  waiting: t('Esperando você'),
+  done: t('Terminou'),
+  error: t('Erro'),
+  idle: t('Ocioso'),
 };
 
 /** Quem aparece primeiro no painel, na cena e nas etiquetas. */

@@ -1,3 +1,5 @@
+import { lang, t } from './i18n.js';
+
 // Conversa dentro do cartão do agente. O texto entra sempre como texto, nunca como HTML.
 const post = (path, body) => fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Veu': 'chat' }, body: JSON.stringify(body) });
 
@@ -10,15 +12,15 @@ export function createChat(id) {
   const about = make('p');
   const log = make('ol');
   const form = make('form');
-  const field = make('textarea', { placeholder: 'Escreva para este agente', maxLength: 4000 });
-  field.setAttribute('aria-label', 'Mensagem para este agente');
+  const field = make('textarea', { placeholder: t('Escreva para este agente'), maxLength: 4000 });
+  field.setAttribute('aria-label', t('Mensagem para este agente'));
   const freshLabel = make('label');
   const fresh = make('input', { type: 'checkbox' });
-  freshLabel.append(fresh, 'Conversa nova neste projeto, sem o histórico');
+  freshLabel.append(fresh, t('Conversa nova neste projeto, sem o histórico'));
   const actions = make('div', { className: 'actions' });
-  const send = make('button', { type: 'submit', textContent: 'Enviar' });
-  const stop = make('button', { type: 'button', className: 'quiet', textContent: 'Interromper', hidden: true });
-  const clear = make('button', { type: 'button', className: 'quiet', textContent: 'Limpar', hidden: true });
+  const send = make('button', { type: 'submit', textContent: t('Enviar') });
+  const stop = make('button', { type: 'button', className: 'quiet', textContent: t('Interromper'), hidden: true });
+  const clear = make('button', { type: 'button', className: 'quiet', textContent: t('Limpar'), hidden: true });
   const problem = make('p');
   problem.setAttribute('role', 'alert');
   actions.append(send, stop, clear);
@@ -30,7 +32,7 @@ export function createChat(id) {
     const busy = Boolean(thread?.busy);
     const items = (thread?.messages ?? []).map(({ who, text }, i, all) => {
       const waiting = busy && i === all.length - 1 && who === 'agent';
-      return make('li', { className: `from-${who}`, textContent: waiting && !text ? (thread.tool ? 'Consultando os arquivos…' : 'Pensando…') : text });
+      return make('li', { className: `from-${who}`, textContent: waiting && !text ? (thread.tool ? t('Consultando os arquivos…') : t('Pensando…')) : who === 'notice' ? t(text) : text });
     });
     const atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
     log.replaceChildren(...items);
@@ -47,11 +49,11 @@ export function createChat(id) {
     send.disabled = true;
     problem.textContent = '';
     try {
-      const response = await post('/chat', { id, text: field.value, fresh: fresh.checked });
+      const response = await post('/chat', { id, text: field.value, fresh: fresh.checked, lang });
       if (response.ok) field.value = '';
-      else problem.textContent = await response.text();
+      else problem.textContent = t(await response.text());
     } catch {
-      problem.textContent = 'A vila não respondeu. Ela ainda está aberta?';
+      problem.textContent = t('A vila não respondeu. Ela ainda está aberta?');
     }
     send.disabled = Boolean(thread?.busy);
   });
@@ -78,12 +80,12 @@ export function createChat(id) {
       freshLabel.dataset.off = String(mode === 'demo');
       freshLabel.hidden = Boolean(thread) || mode === 'demo';
       const text = !mode
-        ? 'Para conversar com os agentes, abra a vila com --chat.'
+        ? t('Para conversar com os agentes, abra a vila com --chat.')
         : mode === 'demo'
-          ? 'Demonstração: as respostas são inventadas.'
+          ? t('Demonstração: as respostas são inventadas.')
           : able
-            ? 'Fala com uma cópia desta conversa, que só lê arquivos. A sessão original não muda. Gasta o seu plano.'
-            : 'Só as sessões principais do Claude Code aceitam conversa.';
+            ? t('Fala com uma cópia desta conversa, que só lê arquivos. A sessão original não muda. Gasta o seu plano.')
+            : t('Só as sessões principais do Claude Code aceitam conversa.');
       if (about.textContent !== text) about.textContent = text;
     },
   };

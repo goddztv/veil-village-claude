@@ -29,7 +29,7 @@ Station keys: `missoes`, `selos`, `arena`, `santuario`, `quadro`, `cha`, `arvore
 
 | Field | Meaning |
 |---|---|
-| `label` | The name shown in the scene |
+| `label`, `label_en` | The name shown in the scene, in Portuguese and in English. Without `label_en`, `label` is used for both |
 | `model`, `at`, `turn`, `scale` | Model, position, rotation in radians and optional size |
 | `tag` | Where the label floats, relative to the station |
 | `via` | The way in, relative to the station. The path from the ring to `via` must be free |
@@ -40,10 +40,11 @@ Station keys: `missoes`, `selos`, `arena`, `santuario`, `quadro`, `cha`, `arvore
 The easiest way is to keep `shinobi`, `aderecos` and `rasga-veu` and change only the buildings. If you replace them, keep these node names, because the animation looks for them:
 
 - **Actor:** `tronco` holding `cabeca`, `bracoE`, `bracoD`, `pernaE`, `pernaD`. About 1.6 m tall, facing +z.
+  Optional pieces, one set per agent: heads `capuz`, `coque`, `rabo`, `franja` (and `chapeu` for the guards), faces `veu` or `sorriso`, and gear `rolo`, `cachecol`, `bolsa`, `lampiao`. Pieces that do not exist are skipped.
 - **Props:** `pergaminho` (with `papel`, `rolo`, `linha0` to `linha4`), `chamado`, `exclamacao`, `selo`, `sino`, `xicara`.
 - **Invader:** `cabeca`, `bracoE`, `bracoD`.
 
-Some material names have a special role: `luz` glows orange at night, `runa` glows blue, `fenda` glows violet on invaders, and `pele`, `faixa` and `cabelo` are recolored for each agent.
+Some material names have a special role: `luz` glows orange at night, `runa` glows blue, `fenda` glows violet on invaders, and `pele`, `faixa`, `cabelo` and `traje` are recolored for each agent.
 
 Fixed for now: the camera, the lamp positions, the falling leaves around `arvore` and the Veil, a circle 16 m in radius around the origin.
 

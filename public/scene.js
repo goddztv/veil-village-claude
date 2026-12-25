@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/three/loaders/GLTFLoader.js';
 import { Actor } from './actor.js';
+import { lang, t } from './i18n.js';
 import { battleCry, emptyStation, greet, speak } from './radio.js';
 import { createSky } from './sky.js';
 import { STATUS_LABEL, byUrgency } from './labels.js';
@@ -15,7 +16,7 @@ const FREE = new Set(['error', 'done', 'idle']); // só quem não está trabalha
 const GUARDS = 3; // guardas da vila: garantem a defesa mesmo com um agente só
 const FRAME = 1000 / 30; // 30 quadros por segundo bastam e poupam a placa de vídeo
 
-export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio, onWar }) {
+export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio, onWar, sound }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true;
@@ -91,11 +92,11 @@ export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio
     group.userData.station = key;
     places.push(group);
     const label = addTag('station', world(info.tag)).node;
-    label.textContent = info.label;
+    label.textContent = info.label = info[`label_${lang}`] ?? info.label;
     label.addEventListener('click', () => visit(key));
   });
   if (battle) {
-    war = createWar({ scene, model: prepare(foeModel), battle });
+    war = createWar({ scene, model: prepare(foeModel), battle, sound });
     stations.batalha = { turn: -Math.PI / 2, spots: battle.spots.map((at) => new THREE.Vector3(...at)), via: new THREE.Vector3(battle.via[0], 0, battle.via[1]) };
   }
   prepare(actorModel);
@@ -103,6 +104,7 @@ export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio
 
   const sky = createSky(scene, glow, manifest.stations.arvore.at);
   const actors = new Map();
+  const looks = new Map(); // id -> número de chegada: quem sai e volta mantém a aparência
   const ring = { center: new THREE.Vector3(manifest.ring.center[0], 0, manifest.ring.center[1]), radius: manifest.ring.radius };
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -163,10 +165,11 @@ export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio
   const visit = (key) => {
     const group = places.find((place) => place.userData.station === key);
     group.userData.bounce = 1;
+    sound(key === 'arvore' ? 'gust' : key === 'quadro' ? 'bell' : 'tap');
     const here = [...actors].filter(([, actor]) => actor.station === key);
     if (key === 'arvore') sky.gust();
     if (key === 'quadro') {
-      onRadio('Vila', 'Chamada geral! Todos se apresentem.');
+      onRadio(t('Vila'), t('Chamada geral! Todos se apresentem.'));
       [...actors].forEach(([id, actor], i) => setTimeout(() => {
         actor.hop = 1;
         say(id, `${STATUS_LABEL[actor.status]}!`);
@@ -221,17 +224,17 @@ export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio
       blows = 0;
       war.start();
       for (let i = 0; i < GUARDS; i++) {
-        const guard = new Actor({ model: actorModel, props, index: 20 + i, scene, ring });
+        const guard = new Actor({ model: actorModel, props, index: 20 + i, scene, ring, guard: true });
         guard.group.position.copy(guard.onRing(0.8 + i * 0.25));
         guard.setGoal('idle', { station: 'batalha', seat: battle.spots.length - 1 - i }, stations.batalha, false);
         guards.push(guard);
       }
-      onRadio('Vila', `O Véu rasgou! ${victims.map((s) => s.name).join(' e ')} deu erro e os Rasga-Véu invadiram.`, 'alert');
+      onRadio(t('Vila'), t('O Véu rasgou! Erro em {names}: os Rasga-Véu invadiram.', { names: victims.map((s) => s.name).join(t(' e ')) }), 'alert');
     } else {
       war.end();
       for (const actor of [...actors.values(), ...guards]) if (actor.station === 'batalha') actor.cheer = 3;
       for (const guard of guards) guard.leaves ??= clock + 3;
-      if (!truce) onRadio('Vila', `Vitória! A fenda fechou. ${war.kills} invasores repelidos${blows ? `, ${blows} por você` : ''}.`, 'victory');
+      if (!truce) onRadio(t('Vila'), t('Vitória! A fenda fechou. Invasores repelidos: {n}.', { n: war.kills }), 'victory');
     }
   };
 
@@ -315,7 +318,8 @@ export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio
         let actor = actors.get(session.id);
         const isNew = !actor;
         if (isNew) {
-          actor = new Actor({ model: actorModel, props, index: actors.size, scene, ring });
+          if (!looks.has(session.id)) looks.set(session.id, looks.size);
+          actor = new Actor({ model: actorModel, props, index: looks.get(session.id), scene, ring });
           actor.tag = addTag('agent', actor.tagPoint);
           const dot = document.createElement('span');
           dot.className = 'dot';

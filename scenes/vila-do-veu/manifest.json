@@ -6,15 +6,15 @@
   "scenery": ["patio", "montanhas"],
   "actor": "shinobi",
   "props": "aderecos",
-  "battle": { "model": "rasga-veu", "rift": [-8.9, 10.1], "front": [-3.6, 10.4], "via": [-4.4, 6.9], "spots": [[-1.6, 0, 9.9], [-2.4, 0, 11.9], [-3.4, 0, 8.4], [0.4, 0, 11.3], [-0.5, 0, 12.8], [-5.2, 0, 8.1], [-6.2, 0, 12.2], [-4.2, 0, 12.7], [-5.4, 0, 10.2]] },
+  "battle": { "model": "rasga-veu", "rift": [-8.9, 10.1], "front": [-3.6, 10.4], "via": [-4.4, 6.9], "spots": [[-1.4, 0, 10.6], [-2.6, 0, 8.4], [-0.3, 0, 12.9], [-3.9, 0, 10.6], [-2.8, 0, 12.9], [4.4, 0, 12.6], [-5, 0, 8.4], [2.1, 0, 12.8], [-5.3, 0, 12.9]] },
   "sign": { "model": "placa-da-vila", "at": [6.6, 9.7], "turn": -0.22 },
   "stations": {
-    "missoes": { "label": "Sala de missões", "model": "sala-de-missoes", "at": [-8.4, -6.2], "turn": 0.35, "tag": [0, 5.3, 0], "via": [2.1, 1.2], "spots": [[0, 0, 1.1], [2, 0, 2.3], [-1.9, 0, 2.3]] },
-    "selos": { "label": "Oficina de selos", "model": "oficina-de-selos", "at": [8.9, -5.8], "turn": -0.38, "tag": [0, 4.9, 0], "via": [0, 3.4], "spots": [[-1.8, 0, 2.4], [1.8, 0, 2.4], [0, 0, 3.3]] },
-    "arena": { "label": "Arena de treino", "model": "arena-de-treino", "at": [9.4, 3.3], "turn": -0.2, "tag": [0, 3.3, -1.7], "via": [-2.8, 1], "spots": [[-0.5, 0.24, 0.5], [1.3, 0.24, 0.3], [0.4, 0.24, 1.7]] },
-    "santuario": { "label": "Santuário da barreira", "model": "santuario-da-barreira", "at": [2.8, -9.4], "turn": -0.1, "tag": [0, 5.3, 0], "via": [0, 2.3], "spots": [[-1.15, 0.48, 0.55], [1.15, 0.48, 0.55], [0, 0.48, 0.6]] },
-    "quadro": { "label": "Quadro de missões", "model": "quadro-de-missoes", "at": [0, 6.6], "turn": 0, "tag": [0, 3.5, 0], "via": [3.1, 0.6], "spots": [[1.5, 0, 1.4], [-1.5, 0, 1.4], [0, 0, 2.1]] },
-    "cha": { "label": "Casa de chá", "model": "casa-de-cha", "at": [-9.7, 4.3], "turn": 0.45, "tag": [0, 4.2, -1], "via": [1, 2.8], "spots": [[-0.3, 0.55, 1.6], [-1.4, 0.55, 1.6], [0.5, 0.55, 1.6]] },
-    "arvore": { "label": "Árvore do pátio", "model": "arvore-do-patio", "at": [-1.9, -0.2], "turn": 0, "scale": 0.84, "tag": [0, 6.2, 0], "spots": [] }
+    "missoes": { "label": "Sala de missões", "label_en": "Mission room", "model": "sala-de-missoes", "at": [-8.4, -6.2], "turn": 0.35, "tag": [0, 5.3, 0], "via": [2.1, 1.2], "spots": [[0, 0, 1.1], [2, 0, 2.3], [-1.9, 0, 2.3]] },
+    "selos": { "label": "Oficina de selos", "label_en": "Seal workshop", "model": "oficina-de-selos", "at": [8.9, -5.8], "turn": -0.38, "tag": [0, 4.9, 0], "via": [0, 3.4], "spots": [[-1.8, 0, 2.4], [1.8, 0, 2.4], [0, 0, 3.3]] },
+    "arena": { "label": "Arena de treino", "label_en": "Training arena", "model": "arena-de-treino", "at": [9.4, 3.3], "turn": -0.2, "tag": [0, 3.3, -1.7], "via": [-2.8, 1], "spots": [[-0.5, 0.24, 0.5], [1.3, 0.24, 0.3], [0.4, 0.24, 1.7]] },
+    "santuario": { "label": "Santuário da barreira", "label_en": "Barrier shrine", "model": "santuario-da-barreira", "at": [2.8, -9.4], "turn": -0.1, "tag": [0, 5.3, 0], "via": [0, 2.3], "spots": [[-1.15, 0.48, 0.55], [1.15, 0.48, 0.55], [0, 0.48, 0.6]] },
+    "quadro": { "label": "Quadro de missões", "label_en": "Quest board", "model": "quadro-de-missoes", "at": [0, 6.6], "turn": 0, "tag": [0, 3.5, 0], "via": [3.1, 0.6], "spots": [[1.5, 0, 1.4], [-1.5, 0, 1.4], [0, 0, 2.1]] },
+    "cha": { "label": "Casa de chá", "label_en": "Tea house", "model": "casa-de-cha", "at": [-9.7, 4.3], "turn": 0.45, "tag": [0, 4.2, -1], "via": [1, 2.8], "spots": [[-0.3, 0.55, 1.6], [-1.4, 0.55, 1.6], [0.5, 0.55, 1.6]] },
+    "arvore": { "label": "Árvore do pátio", "label_en": "Courtyard tree", "model": "arvore-do-patio", "at": [-1.9, -0.2], "turn": 0, "scale": 0.84, "tag": [0, 6.2, 0], "spots": [] }
   }
 }

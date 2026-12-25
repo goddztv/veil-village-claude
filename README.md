@@ -77,15 +77,18 @@ Work stations follow the tool in use: **mission room** (reading, writing, search
 
 **The radio.** Agents comment on their work in bubbles. The lines are pre-written and use only the name and status.
 
+**Sound.** Off until you turn it on: war drums, blades, thunder, and a bell when an agent needs you. Everything is synthesized in the browser, with no audio files.
+
+**Language.** English or Portuguese, following your browser. The button at the top of the panel switches it.
+
 **The panel.** Needs you, working, finished. Click an agent for model, folder, last activity and the resume command.
 
 **The chat.** `--chat` talks to a *copy* of the conversation, which can only read files in the project. Your original session is not changed. Claude Code must be logged in on its own: the desktop app's login is not shared with it.
 
-![Night invasion with the chat open, in demo mode](docs/images/invasao-noite.png)
+![Night invasion with the chat open, in demo mode](docs/images/invasion-night.png)
 
 ## Known limits
 
-- The interface is in Brazilian Portuguese only.
 - "Writing the reply" is rare: Claude Code logs a message only when it is complete.
 - A regular permission request shows as "running a tool". Only questions with options show as "waiting for you", because nothing else is in the log.
 - Antigravity's log has no "writing" or "waiting for you", so those never show for it.

@@ -15,6 +15,7 @@ npm run demo      # http://127.0.0.1:4817
 - **Never commit real logs.** Fixtures in `tests/fixtures/` are invented: only field names and event order follow the real format. No real title, path, id, email or prompt, not even in an issue or screenshot. Use `--demo` or `--private` for images.
 - **Logs are read-only and the server stays on `127.0.0.1`.**
 - **Do not guess a status.** If the log does not prove it, document the limit instead.
+- **Two languages.** Interface text goes through `t('texto em português')`, with the English version in `public/i18n.js`. A test fails if one is missing.
 - **Original art only.** Use your own models or CC0 ones with a source link. Nothing from an existing franchise: no characters, names, symbols, techniques or uniforms.
 - **Borrowed code** needs a compatible license, its notice kept and a credit in both READMEs.
 

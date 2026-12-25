@@ -102,7 +102,7 @@ export async function startServer({ source, port, demo = false, hidden = false, 
       if (origin && !allowed.includes(origin.replace(/^http:\/\//, ''))) return send(403, 'Só acesso local.');
       const body = await readBody(request);
       if (!body || typeof body.id !== 'string') return send(400, 'Pedido inválido.');
-      const problem = request.url === '/chat/stop' ? chat.stop(body.id) : request.url === '/chat/clear' ? chat.clear(body.id) : chat.send(raw.find((s) => s.id === body.id), body.text, body.fresh);
+      const problem = request.url === '/chat/stop' ? chat.stop(body.id) : request.url === '/chat/clear' ? chat.clear(body.id) : chat.send(raw.find((s) => s.id === body.id), body.text, body.fresh, body.lang);
       return problem ? send(409, problem) : send(200, 'ok');
     }
     if (request.method !== 'GET') return send(405, 'Somente leitura.');

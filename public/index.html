@@ -10,32 +10,36 @@
   <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <main id="village" aria-label="Vila em 3D; as mesmas informações estão no painel">
+  <main id="village" data-t-label aria-label="Vila em 3D; as mesmas informações estão no painel">
     <canvas id="scene"></canvas>
     <div id="tags" aria-hidden="true"></div>
-    <p id="notice" role="status">Abrindo a vila…</p>
+    <p id="notice" data-t role="status">Abrindo a vila…</p>
     <div id="war" hidden>
       <strong></strong>
       <span></span>
-      <button type="button" id="culprit">Ver erro</button>
-      <button type="button" id="truce" aria-pressed="false">Trégua</button>
+      <button type="button" id="culprit" data-t>Ver erro</button>
+      <button type="button" id="truce" data-t aria-pressed="false">Trégua</button>
     </div>
-    <section id="radio" aria-label="Rádio do esquadrão"><h2>Rádio do esquadrão</h2><ol></ol></section>
-    <div id="sky" role="group" aria-label="Hora do céu">
-      <button type="button" data-hour="auto" aria-pressed="true">Agora</button>
-      <button type="button" data-hour="14" aria-pressed="false">Dia</button>
-      <button type="button" data-hour="22" aria-pressed="false">Noite</button>
+    <section id="radio" data-t-label aria-label="Rádio do esquadrão"><h2 data-t>Rádio do esquadrão</h2><ol></ol></section>
+    <div id="controls">
+    <div id="sky" role="group" data-t-label aria-label="Hora do céu">
+      <button type="button" data-t data-hour="auto" aria-pressed="true">Agora</button>
+      <button type="button" data-t data-hour="14" aria-pressed="false">Dia</button>
+      <button type="button" data-t data-hour="22" aria-pressed="false">Noite</button>
+    </div>
+    <button type="button" id="sound" data-t aria-pressed="false">Som</button>
     </div>
   </main>
-  <aside id="panel" aria-label="Agentes">
+  <aside id="panel" data-t-label aria-label="Agentes">
     <header>
       <img src="/favicon.svg" alt="" width="44" height="44">
       <h1>Vila do Véu</h1>
       <p id="mode"></p>
+      <button type="button" id="language"></button>
     </header>
-    <section data-group="needs"><h2>Precisa de você <span></span></h2><ul></ul><p>Ninguém esperando.</p></section>
-    <section data-group="working"><h2>Trabalhando <span></span></h2><ul></ul><p>Nenhuma missão em andamento.</p></section>
-    <section data-group="finished"><h2>Terminou <span></span></h2><ul></ul><p>Ninguém descansando.</p></section>
+    <section data-group="needs"><h2 data-t>Precisa de você <span></span></h2><ul></ul><p data-t>Ninguém esperando.</p></section>
+    <section data-group="working"><h2 data-t>Trabalhando <span></span></h2><ul></ul><p data-t>Nenhuma missão em andamento.</p></section>
+    <section data-group="finished"><h2 data-t>Terminou <span></span></h2><ul></ul><p data-t>Ninguém descansando.</p></section>
   </aside>
 </body>
 </html>

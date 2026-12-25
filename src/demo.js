@@ -71,16 +71,23 @@ export class DemoSquad {
   }
 }
 
-const REPLIES = [
-  (name) => `Aqui é ${name}! Recebi sua mensagem. Esta é uma resposta de demonstração, escrita à mão: nenhum modelo foi chamado.`,
-  (name) => `Entendido. Na vila de verdade, aberta com --chat, quem responde é o Claude Code. ${name} volta ao posto.`,
-  () => 'Anotado no pergaminho! Se aparecer um rasgo roxo no céu, clique nos invasores para ajudar a defender a vila.',
-];
+const REPLIES = {
+  pt: [
+    (name) => `Aqui é ${name}! Recebi sua mensagem. Esta é uma resposta de demonstração, escrita à mão: nenhum modelo foi chamado.`,
+    (name) => `Entendido. Na vila de verdade, aberta com --chat, quem responde é o Claude Code. ${name} volta ao posto.`,
+    () => 'Anotado no pergaminho! Se aparecer um rasgo roxo no céu, clique nos invasores para ajudar a defender a vila.',
+  ],
+  en: [
+    (name) => `${name} here! I got your message. This is a demo reply, written by hand: no model was called.`,
+    (name) => `Understood. In the real village, opened with --chat, Claude Code answers. ${name} is back to the post.`,
+    () => 'Noted on the scroll! If a purple tear shows up in the sky, click the invaders to help defend the village.',
+  ],
+};
 let turn = 0;
 
 /** Conversa de mentira, para a demo funcionar sem conta e sem gastar nada. */
-export function runDemoChat({ session }, on) {
-  const words = REPLIES[turn++ % REPLIES.length](session.name).split(/(?<= )/);
+export function runDemoChat({ session, lang }, on) {
+  const words = REPLIES[lang === 'en' ? 'en' : 'pt'][turn++ % 3](session.name).split(/(?<= )/);
   const timer = setInterval(() => {
     if (words.length) return on({ delta: words.shift() });
     clearInterval(timer);
