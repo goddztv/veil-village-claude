@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vila do Véu</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js"}}</script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main id="village" aria-label="Vila em 3D; as mesmas informações estão no painel">
+    <canvas id="scene"></canvas>
+    <div id="tags" aria-hidden="true"></div>
+    <p id="notice" role="status">Abrindo a vila…</p>
+    <div id="war" hidden>
+      <strong></strong>
+      <span></span>
+      <button type="button" id="culprit">Ver erro</button>
+      <button type="button" id="truce" aria-pressed="false">Trégua</button>
+    </div>
+    <section id="radio" aria-label="Rádio do esquadrão"><h2>Rádio do esquadrão</h2><ol></ol></section>
+    <div id="sky" role="group" aria-label="Hora do céu">
+      <button type="button" data-hour="auto" aria-pressed="true">Agora</button>
+      <button type="button" data-hour="14" aria-pressed="false">Dia</button>
+      <button type="button" data-hour="22" aria-pressed="false">Noite</button>
+    </div>
+  </main>
+  <aside id="panel" aria-label="Agentes">
+    <header>
+      <img src="/favicon.svg" alt="" width="44" height="44">
+      <h1>Vila do Véu</h1>
+      <p id="mode"></p>
+    </header>
+    <section data-group="needs"><h2>Precisa de você <span></span></h2><ul></ul><p>Ninguém esperando.</p></section>
+    <section data-group="working"><h2>Trabalhando <span></span></h2><ul></ul><p>Nenhuma missão em andamento.</p></section>
+    <section data-group="finished"><h2>Terminou <span></span></h2><ul></ul><p>Ninguém descansando.</p></section>
+  </aside>
+</body>
+</html>

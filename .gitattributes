@@ -1,0 +1,6 @@
+# Mesmo fim de linha em todos os sistemas; modelos e imagens nunca são convertidos
+* text=auto eol=lf
+*.glb binary
+*.png binary
+*.gif binary
+public/vendor/** -text

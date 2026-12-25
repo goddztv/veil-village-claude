@@ -1,0 +1,22 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# Nunca versionar logs reais de agentes nem dados pessoais
+tests/fixtures/*.local.*
+tests/fixtures/local/
+*.db
+*.db-shm
+*.db-wal
+.claude/
+
+# Anotações internas do projeto: ficam só neste computador
+PROMPT-CLAUDE-CODE.md
+PRODUCT.md
+docs/GITHUB-CHECKLIST.md
+docs/images/demo-dia.png
+docs/images/demo-noite.png
+docs/images/sessoes-reais-privado.png

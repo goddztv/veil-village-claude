@@ -1,0 +1,19 @@
+{
+  "name": "veil-village",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Your coding agents as a squad of veil shinobi. Local hidden-village dashboard for Claude Code and Antigravity.",
+  "license": "MIT",
+  "author": "Matheus",
+  "repository": { "type": "git", "url": "git+https://github.com/goddztv/veil-village-claude.git" },
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "bin": { "veil-village": "bin/cli.js" },
+  "files": ["bin", "src", "public", "scenes", "SKILL.md"],
+  "scripts": {
+    "start": "node bin/cli.js",
+    "demo": "node bin/cli.js --demo",
+    "test": "node --test"
+  },
+  "keywords": ["claude-code", "antigravity", "ai-agents", "dashboard", "rpg", "anime", "skill"]
+}
