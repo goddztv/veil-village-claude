@@ -89,12 +89,10 @@ A estação de trabalho segue a ferramenta em uso: **sala de missões** (ler, es
 - "Escrevendo resposta" é raro: o Claude Code só grava a mensagem quando ela termina.
 - Um pedido comum de permissão aparece como "Executando". Só perguntas com opções aparecem como "Esperando você", porque o log não registra o resto.
 - O log do Antigravity não tem "escrevendo" nem "esperando você": esses status nunca aparecem para ele.
-- O Antigravity mudando de status ao vivo ainda não foi observado, só os logs gravados. O Antigravity CLI não foi testado.
+- O Antigravity CLI não foi testado.
 - Título e pasta do Antigravity exigem Node 22.5 ou mais novo. Em versões anteriores ficam vazios.
 - A estação é uma aproximação pelo nome da ferramenta. Um teste rodado no terminal aparece na arena.
 - A cena mostra até 12 agentes. O painel mostra todos.
-- O alvo é Node 18, mas ele ainda não foi testado numa instalação real.
-- A conversa foi testada com um Claude Code simulado, ainda não com uma conversa real.
 
 ## Contribuir
 

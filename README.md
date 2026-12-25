@@ -89,12 +89,10 @@ Work stations follow the tool in use: **mission room** (reading, writing, search
 - "Writing the reply" is rare: Claude Code logs a message only when it is complete.
 - A regular permission request shows as "running a tool". Only questions with options show as "waiting for you", because nothing else is in the log.
 - Antigravity's log has no "writing" or "waiting for you", so those never show for it.
-- Antigravity changing status live has not been observed yet, only its recorded logs. The Antigravity CLI has not been tested at all.
+- The Antigravity CLI has not been tested.
 - Antigravity titles and folders need Node 22.5 or newer. On older versions they stay empty.
 - The station is a guess from the tool's name. Tests run in a terminal show up in the arena.
 - The scene shows up to 12 agents. The panel shows them all.
-- Node 18 is the target, but it has not been tested on a real install yet.
-- Chat has been tested with a simulated Claude Code, not yet with a real conversation.
 
 ## Contributing
 
