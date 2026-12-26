@@ -4,7 +4,7 @@
 
 Digite `/veu` no Claude Code e veja os agentes do seu computador trabalhando numa vila escondida: quem está pensando, quem está usando uma ferramenta, quem espera você, quem terminou e foi tomar chá. Quando um deles dá erro, a vila é invadida.
 
-![A vila em modo demo: agentes nas estações, depois uma fenda se abre e a invasão começa](docs/images/demo-pt.gif)
+![A vila em modo demo: agentes conversam entre si enquanto trabalham, depois uma fenda se abre e a invasão começa](docs/images/demo-pt.gif)
 
 *Modo demo, com um esquadrão fictício.*
 
@@ -75,17 +75,17 @@ A estação de trabalho segue a ferramenta em uso: **sala de missões** (ler, es
 
 **A invasão.** Um erro rasga o Véu e o clã Rasga-Véu entra na vila. Os agentes livres e três guardas lutam até o erro passar. Clique num invasor para golpeá-lo, ou peça trégua.
 
-**O rádio.** Os agentes comentam o trabalho em balões. As falas são prontas e usam só nome e status.
+**A conversa do esquadrão.** Os agentes falam entre si: recebem quem chega, provocam, comemoram missão cumprida e pedem ajuda na invasão. Entre no papo: escreva o nome de um agente para saber o que ele está fazendo, ou peça uma chamada geral. Toda fala é pronta e usa só nome, status e estação, então não custa nada e não mostra nada das suas conversas. Dá para desligar o papo automático.
 
 **O som.** Fica desligado até você ligar: tambores de guerra, lâminas, trovão e um sino quando um agente precisa de você. Tudo é sintetizado no navegador, sem arquivos de áudio.
 
 **O idioma.** Português ou inglês, conforme o navegador. O botão no topo do painel troca.
 
-**O painel.** Precisa de você, trabalhando, terminou. Clique num agente para ver modelo, pasta, última atividade e o comando de retomada.
+**Os cards.** Cada agente tem um card com retrato, o que está fazendo, há quanto tempo, e um ◆ para cada missão terminada desde que você abriu a página. Clique para ver modelo, pasta e o comando de retomada. A aba **Atividade** lista o que aconteceu, com filtro para o que precisa de você.
 
-**A conversa.** O `--chat` fala com uma *cópia* da conversa, que só pode ler arquivos do projeto. A sessão original não muda. O Claude Code precisa ter login próprio: o do aplicativo não é compartilhado com ele.
+**Falar com o Claude.** É separado da conversa do esquadrão. O `--chat` fala com uma *cópia* da conversa, que só pode ler arquivos do projeto. A sessão original não muda. O Claude Code precisa ter login próprio: o do aplicativo não é compartilhado com ele.
 
-![Invasão à noite com a conversa aberta, em modo demo](docs/images/invasao-noite.png)
+![Invasão à noite com a conversa do esquadrão aberta, em modo demo](docs/images/invasao-noite.png)
 
 ## Limites conhecidos
 

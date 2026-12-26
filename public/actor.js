@@ -58,6 +58,24 @@ function outlineOf(object) {
   }
 }
 
+/** Monta a aparência: uma cabeça, um acessório e cores próprias. owned são os materiais a descartar. */
+export function dress(model, index, guard = false) {
+  const body = model.clone(true);
+  const look = lookOf(index, guard);
+  const lap = Math.floor(index / 5); // a cada volta as cores se combinam de outro jeito
+  for (const name of PIECES) if (!look.includes(name)) body.getObjectByName(name)?.removeFromParent();
+  const owned = [];
+  body.traverse((part) => {
+    const paint = { faixa: SASHES[index % 3], pele: SKINS[index % 5], cabelo: HAIRS[(index * 2 + lap) % 5], traje: SUITS[guard ? 0 : (index * 3 + lap * 2) % 5] }[part.material?.name];
+    if (!paint) return;
+    part.material = part.material.clone();
+    part.material.vertexColors = false;
+    part.material.color.set(paint);
+    owned.push(part.material);
+  });
+  return { body, owned };
+}
+
 /** Um shinobi: caminha pelas pedras até a estação e encena o status. */
 export class Actor {
   constructor({ model, props, index, scene, ring, guard = false }) {
@@ -72,20 +90,8 @@ export class Actor {
     this.strike = this.flinch = this.hop = this.cheer = 0; // impulsos que se apagam sozinhos
 
     this.group = new THREE.Group();
-    this.body = model.clone(true);
+    Object.assign(this, dress(model, index, guard));
     this.body.scale.setScalar(SCALE * (guard ? 1 : SIZES[index % 5]));
-    const look = lookOf(index, guard);
-    const lap = Math.floor(index / 5); // a cada volta as cores se combinam de outro jeito
-    for (const name of PIECES) if (!look.includes(name)) this.body.getObjectByName(name)?.removeFromParent();
-    this.owned = [];
-    this.body.traverse((part) => {
-      const paint = { faixa: SASHES[index % 3], pele: SKINS[index % 5], cabelo: HAIRS[(index * 2 + lap) % 5], traje: SUITS[guard ? 0 : (index * 3 + lap * 2) % 5] }[part.material?.name];
-      if (!paint) return;
-      part.material = part.material.clone();
-      part.material.vertexColors = false;
-      part.material.color.set(paint);
-      this.owned.push(part.material);
-    });
     this.joint = Object.fromEntries(JOINTS.map((name) => [name, this.body.getObjectByName(name)]));
     this.home = this.joint.tronco.position.y;
     this.group.add(this.body);

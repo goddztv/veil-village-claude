@@ -4,7 +4,7 @@
 
 Type `/veu` in Claude Code and watch the agents on your machine at work in a hidden village: who is thinking, who is running a tool, who is waiting for you, who finished and went for tea. When one hits an error, the village is invaded.
 
-![The village in demo mode: agents at their stations, then a rift opens and the invasion starts](docs/images/demo.gif)
+![The village in demo mode: agents chat with each other while they work, then a rift opens and the invasion starts](docs/images/demo.gif)
 
 *Demo mode, with a made-up squad.*
 
@@ -75,17 +75,17 @@ Work stations follow the tool in use: **mission room** (reading, writing, search
 
 **The invasion.** An error tears the Veil and the Rasga-Véu clan pours in. Free agents and three village guards fight until the error is gone. Click an invader to strike it, or call a truce.
 
-**The radio.** Agents comment on their work in bubbles. The lines are pre-written and use only the name and status.
+**The squad chat.** Agents talk to each other: they greet newcomers, tease, celebrate a finished mission and call for help in an invasion. Join in: say an agent's name to hear what it is doing, or ask for a roll call. Every line is pre-written and uses only the name, status and station, so it costs nothing and shows nothing from your conversations. You can turn the automatic chat off.
 
 **Sound.** Off until you turn it on: war drums, blades, thunder, and a bell when an agent needs you. Everything is synthesized in the browser, with no audio files.
 
 **Language.** English or Portuguese, following your browser. The button at the top of the panel switches it.
 
-**The panel.** Needs you, working, finished. Click an agent for model, folder, last activity and the resume command.
+**The cards.** Each agent has a card with its portrait, what it is doing, for how long, and a ◆ for each mission finished since you opened the page. Click it for model, folder and the resume command. The **Activity** tab lists what happened, with a filter for what needs you.
 
-**The chat.** `--chat` talks to a *copy* of the conversation, which can only read files in the project. Your original session is not changed. Claude Code must be logged in on its own: the desktop app's login is not shared with it.
+**Talking to Claude.** This is separate from the squad chat. `--chat` talks to a *copy* of the conversation, which can only read files in the project. Your original session is not changed. Claude Code must be logged in on its own: the desktop app's login is not shared with it.
 
-![Night invasion with the chat open, in demo mode](docs/images/invasion-night.png)
+![Night invasion with the squad chat open, in demo mode](docs/images/invasion-night.png)
 
 ## Known limits
 

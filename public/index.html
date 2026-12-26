@@ -20,7 +20,10 @@
       <button type="button" id="culprit" data-t>Ver erro</button>
       <button type="button" id="truce" data-t aria-pressed="false">Trégua</button>
     </div>
-    <section id="radio" data-t-label aria-label="Rádio do esquadrão"><h2 data-t>Rádio do esquadrão</h2><ol></ol></section>
+    <section id="peek" data-t-label aria-label="Conversa do esquadrão">
+      <button type="button"><span data-t>Conversa do esquadrão</span> <b data-unread hidden></b></button>
+      <ol></ol>
+    </section>
     <div id="controls">
     <div id="sky" role="group" data-t-label aria-label="Hora do céu">
       <button type="button" data-t data-hour="auto" aria-pressed="true">Agora</button>
@@ -37,9 +40,38 @@
       <p id="mode"></p>
       <button type="button" id="language"></button>
     </header>
-    <section data-group="needs"><h2 data-t>Precisa de você <span></span></h2><ul></ul><p data-t>Ninguém esperando.</p></section>
-    <section data-group="working"><h2 data-t>Trabalhando <span></span></h2><ul></ul><p data-t>Nenhuma missão em andamento.</p></section>
-    <section data-group="finished"><h2 data-t>Terminou <span></span></h2><ul></ul><p data-t>Ninguém descansando.</p></section>
+    <div id="tiles">
+      <button type="button" data-tile="needs"><strong>0</strong><span data-t>Precisa de você</span></button>
+      <button type="button" data-tile="working"><strong>0</strong><span data-t>Trabalhando</span></button>
+      <button type="button" data-tile="finished"><strong>0</strong><span data-t>Descansando</span></button>
+    </div>
+    <div id="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-squad" aria-controls="squad" aria-selected="true" data-t>Esquadrão</button>
+      <button type="button" role="tab" id="tab-talk" aria-controls="talk" aria-selected="false"><span data-t>Conversa</span> <b data-unread hidden></b></button>
+      <button type="button" role="tab" id="tab-activity" aria-controls="activity" aria-selected="false" data-t>Atividade</button>
+    </div>
+    <div id="squad" role="tabpanel" aria-labelledby="tab-squad">
+      <section data-group="needs"><h2 data-t>Precisa de você <span></span></h2><ul></ul><p data-t>Ninguém esperando.</p></section>
+      <section data-group="working"><h2 data-t>Trabalhando <span></span></h2><ul></ul><p data-t>Nenhuma missão em andamento.</p></section>
+      <section data-group="finished"><h2 data-t>Terminou <span></span></h2><ul></ul><p data-t>Ninguém descansando.</p></section>
+    </div>
+    <div id="talk" role="tabpanel" aria-labelledby="tab-talk" hidden>
+      <ol></ol>
+      <p id="typing" aria-live="off"></p>
+      <div class="chips">
+        <button type="button" data-ask="call" data-t>Chamada geral</button>
+        <button type="button" data-ask="tea" data-t>Hora do chá</button>
+        <button type="button" data-ask="cheer" data-t>Boa, esquadrão!</button>
+      </div>
+      <form><input type="text" maxlength="200" autocomplete="off"><button type="submit" data-t>Enviar</button></form>
+      <footer><p data-t>As falas são prontas e seguem o status real de cada agente. Nada aqui vai para a IA nem gasta o seu plano.</p>
+        <button type="button" id="chatter" aria-pressed="true" data-t>Papo automático</button></footer>
+    </div>
+    <div id="activity" role="tabpanel" aria-labelledby="tab-activity" hidden>
+      <div class="chips"><button type="button" data-only="all" aria-pressed="true" data-t>Tudo</button><button type="button" data-only="urgent" aria-pressed="false" data-t>Precisa de atenção</button></div>
+      <p data-t>Nada aconteceu ainda.</p>
+      <ol></ol>
+    </div>
   </aside>
 </body>
 </html>

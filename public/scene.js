@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from './vendor/three/loaders/GLTFLoader.js';
 import { Actor } from './actor.js';
 import { lang, t } from './i18n.js';
-import { battleCry, emptyStation, greet, speak } from './radio.js';
+import { battleCry, emptyStation, greet } from './replies.js';
+import { createPortraits } from './portrait.js';
 import { createSky } from './sky.js';
 import { STATUS_LABEL, byUrgency } from './labels.js';
 import { stationFor } from './station.js';
@@ -16,7 +17,7 @@ const FREE = new Set(['error', 'done', 'idle']); // só quem não está trabalha
 const GUARDS = 3; // guardas da vila: garantem a defesa mesmo com um agente só
 const FRAME = 1000 / 30; // 30 quadros por segundo bastam e poupam a placa de vídeo
 
-export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio, onWar, sound }) {
+export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio, onRollCall, onWar, sound }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true;
@@ -103,6 +104,7 @@ export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio
   prepare(props);
 
   const sky = createSky(scene, glow, manifest.stations.arvore.at);
+  const portrait = createPortraits(actorModel);
   const actors = new Map();
   const looks = new Map(); // id -> número de chegada: quem sai e volta mantém a aparência
   const ring = { center: new THREE.Vector3(manifest.ring.center[0], 0, manifest.ring.center[1]), radius: manifest.ring.radius };
@@ -155,6 +157,10 @@ export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio
     actor.quiet = clock + seconds;
     placeTags(); // a etiqueta cresceu: reposiciona já, sem esperar o próximo quadro
   };
+  const lookFor = (id) => {
+    if (!looks.has(id)) looks.set(id, looks.size);
+    return looks.get(id);
+  };
   const greetFrom = (id) => {
     const actor = actors.get(id);
     if (!actor) return;
@@ -169,13 +175,11 @@ export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio
     const here = [...actors].filter(([, actor]) => actor.station === key);
     if (key === 'arvore') sky.gust();
     if (key === 'quadro') {
-      onRadio(t('Vila'), t('Chamada geral! Todos se apresentem.'));
-      [...actors].forEach(([id, actor], i) => setTimeout(() => {
-        actor.hop = 1;
-        say(id, `${STATUS_LABEL[actor.status]}!`);
-      }, i * 260));
+      onRadio(t('Chamada geral! Todos se apresentem.'));
+      onRollCall();
+      [...actors.values()].forEach((actor, i) => setTimeout(() => (actor.hop = 1), i * 260));
     } else if (here.length) here.forEach(([id]) => greetFrom(id));
-    else if (emptyStation(key)) onRadio(manifest.stations[key].label, emptyStation(key));
+    else if (emptyStation(key)) onRadio(`${manifest.stations[key].label}: ${emptyStation(key)}`);
   };
 
   // clicar em qualquer parte do boneco vale: compara o clique com a posição dele na tela
@@ -229,12 +233,12 @@ export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio
         guard.setGoal('idle', { station: 'batalha', seat: battle.spots.length - 1 - i }, stations.batalha, false);
         guards.push(guard);
       }
-      onRadio(t('Vila'), t('O Véu rasgou! Erro em {names}: os Rasga-Véu invadiram.', { names: victims.map((s) => s.name).join(t(' e ')) }), 'alert');
+      onRadio(t('O Véu rasgou! Erro em {names}: os Rasga-Véu invadiram.', { names: victims.map((s) => s.name).join(t(' e ')) }), 'alert');
     } else {
       war.end();
       for (const actor of [...actors.values(), ...guards]) if (actor.station === 'batalha') actor.cheer = 3;
       for (const guard of guards) guard.leaves ??= clock + 3;
-      if (!truce) onRadio(t('Vila'), t('Vitória! A fenda fechou. Invasores repelidos: {n}.', { n: war.kills }), 'victory');
+      if (!truce) onRadio(t('Vitória! A fenda fechou. Invasores repelidos: {n}.', { n: war.kills }), 'victory');
     }
   };
 
@@ -273,7 +277,17 @@ export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio
   return {
     setHour: sky.setHour,
     say,
-    speak: (id, status) => say(id, speak(status)),
+    /** Desenha o retrato num canvas do painel. */
+    paintFace(face) {
+      const { face: id, guard } = face.dataset;
+      const pen = face.getContext('2d');
+      pen.clearRect(0, 0, face.width, face.height);
+      pen.drawImage(portrait(guard ? 20 + Number(id.at(-1)) : lookFor(id), Boolean(guard)), 0, 0, face.width, face.height);
+    },
+    rollCall: () => visit('quadro'),
+    cheer(seconds = 2.5) {
+      for (const actor of actors.values()) if (!actor.path.length && actor.station !== 'batalha' && !WORKING.has(actor.status)) actor.cheer = seconds;
+    },
     setTruce(value) {
       truce = value;
       this.update(current);
@@ -318,8 +332,7 @@ export async function openVillage({ canvas, tags, scene: base, onSelect, onRadio
         let actor = actors.get(session.id);
         const isNew = !actor;
         if (isNew) {
-          if (!looks.has(session.id)) looks.set(session.id, looks.size);
-          actor = new Actor({ model: actorModel, props, index: looks.get(session.id), scene, ring });
+          actor = new Actor({ model: actorModel, props, index: lookFor(session.id), scene, ring });
           actor.tag = addTag('agent', actor.tagPoint);
           const dot = document.createElement('span');
           dot.className = 'dot';

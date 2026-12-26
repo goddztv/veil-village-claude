@@ -5,20 +5,22 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { DemoSquad } from '../src/demo.js';
 import { pickLanguage, translated } from '../public/i18n.js';
-import { ALL_LINES } from '../public/radio.js';
+import { ALL_TALK } from '../public/gossip.js';
+import { ALL_LINES } from '../public/replies.js';
 import { SOUNDS } from '../public/sound.js';
+import { ALL_EVENTS } from '../public/squad.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const pages = readdirSync(new URL('../public/', import.meta.url)).filter((n) => n.endsWith('.js'));
 
 test('idioma: todo texto da página, da demo e dos avisos tem versão em inglês', () => {
-  const texts = new Set([...ALL_LINES, ...new DemoSquad().sessions().map((s) => s.title)]);
+  const texts = new Set([...ALL_LINES, ...ALL_TALK, ...ALL_EVENTS, ...new DemoSquad().sessions().map((s) => s.title)]);
   for (const name of pages) for (const [, text] of read(`public/${name}`).matchAll(/\bt\('([^']+)'/g)) texts.add(text);
   const html = read('public/index.html');
   for (const [, text] of html.matchAll(/data-t(?=[ >])[^>]*>([^<]+)</g)) texts.add(text);
   for (const [, text] of html.matchAll(/data-t-label aria-label="([^"]+)"/g)) texts.add(text);
   for (const [, text] of read('src/chat.js').matchAll(/'([A-ZÀ-Ú][^'\n]+ [^'\n]+\.)'/g)) texts.add(text);
-  assert.ok(texts.size > 90, `só ${texts.size} textos encontrados`);
+  assert.ok(texts.size > 150, `só ${texts.size} textos encontrados`);
   assert.deepEqual([...texts].filter((text) => !translated(text) && !translated(text.trim())), []);
   for (const { label, label_en } of Object.values(JSON.parse(read('scenes/vila-do-veu/manifest.json')).stations)) assert.ok(label && label_en);
 });

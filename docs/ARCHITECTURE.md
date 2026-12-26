@@ -95,6 +95,8 @@ Começa quando há pelo menos um agente em `error` e termina quando não há mai
 
 ## Som e idioma
 
+`public/gossip.js` monta a conversa do esquadrão com falas prontas, sem tocar na página, e por isso é testável. Só recebe nome, status e estação. `public/squad.js` desenha a conversa e a atividade, e `public/portrait.js` fotografa cada personagem uma vez para os cards. Tudo vive só na página aberta: recarregar limpa a conversa, a atividade e as missões contadas.
+
 `public/sound.js` sintetiza cada som na hora, sem arquivo de áudio. Fica desligado até a pessoa ligar, e a escolha é lembrada só neste navegador (`localStorage`).
 
 `public/i18n.js` usa o texto em português como chave. A ordem de escolha é `?lang=pt|en`, preferência salva, idioma do navegador e, por fim, inglês. Os avisos do servidor também são traduzidos na página. Título, projeto e respostas reais nunca passam por tradução. No terminal vale o idioma do sistema, ou `VEU_LANG=pt|en`.
